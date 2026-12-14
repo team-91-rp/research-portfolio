@@ -59,7 +59,7 @@ export function ResultStrip() {
       <Reveal>
         <div className="stats">
           <Stat value={<>{t('rmse')}<small> dex</small></>} label="Held-out RMSE" note={<>{t('pctBelowMean')}% lower than predicting the mean. An error of δ dex is a factor of 10<sup>δ</sup> in uptake.</>} />
-          <Stat value={t('nTestPapers')} label="Publications held out whole" note={<>{t('nTest')} measurements the model never saw; no publication contributes to both training and test.</>} />
+          <Stat value={t('nTestPapers')} label="Publications held out whole" note={<>{t('nTest')} measurements the model never saw. Publications are matched by DOI, including review tables and compilations that reprint them, so none contributes to both training and test.</>} />
           <Stat value={t('nRows')} label="Modelling rows" note={<>From {t('records')} literature records across {t('nPapers')} publications, {t('nFrameworks')} frameworks and {t('nSpecies')} chemical species.</>} />
           <Stat value={<>{t('gap')}<small> dex</small></>} label="What random splits hide" note="The error a random-row evaluation would understate by, measured over ten paired partitions." />
         </div>
@@ -78,7 +78,7 @@ export function Problem() {
       <Reveal>
         <div className="prose-grid">
           <p>Machine-learning models of MOF adsorption have been built almost entirely on gas-phase data. They take the framework as input, sometimes the guest molecule, but not the solvent, the pH or the charge state of the guest. In water those dominate: a framework surface that is positive at one pH can be negative at another, an acidic antibiotic changes charge across the same range, water competes for open metal sites, and many frameworks hydrolyse. We call this gap <em>phase blindness</em>.</p>
-          <p>Two further obstacles stand in the way. No public dataset of aqueous MOF-pollutant adsorption exists at the scale of the gas-phase databases, so every record here was transcribed by hand from the primary literature ({t('pubGroups')} publication groups). And literature data are clustered: one publication contributes many rows that share a batch of material, an activation protocol and an analytical method. When rows from one paper fall on both sides of a split, a model can learn the paper instead of the chemistry, and reported accuracy is inflated.</p>
+          <p>Two further obstacles stand in the way. No public dataset of aqueous MOF-pollutant adsorption exists at the scale of the gas-phase databases, so the records here were compiled from the literature ({t('pubGroups')} source groups): from papers directly, and from the tables of reviews and earlier compilations, each traced back to its original paper where a DOI could be found. And literature data are clustered: one publication contributes many rows that share a batch of material, an activation protocol and an analytical method. When rows from one paper fall on both sides of a split, a model can learn the paper instead of the chemistry, and reported accuracy is inflated.</p>
           <p>The long-term aim is a heterogeneous graph neural network with a solvation gate. A model like that can only be judged against a clean dataset and an honest baseline, so this stage of the work builds exactly those.</p>
         </div>
       </Reveal>
