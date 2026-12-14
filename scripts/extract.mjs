@@ -37,11 +37,11 @@ const emit = (name, sources, data) => {
 
 const out = (f) => path.join(PM, 'outputs', f);
 
-// ---- held-out predictions (188 rows) ----
+// ---- held-out predictions (summary.json n_test rows) ----
 {
   const p = out('test_predictions.csv');
   const rows = csv(p);
-  expectRows('test_predictions', rows, 188);
+  expectRows('test_predictions', rows, json(out('summary.json')).n_test);
   emit('heldout', [p], rows.map((r) => ({
     id: r.record_id, paper: r.paper_group, framework: r.framework, species: r.species,
     cls: r.adsorbate_class, qe: r.qe_mg_g, y: r.y, yPred: r.y_pred, qePred: r.qe_pred_mg_g,
@@ -53,7 +53,7 @@ const out = (f) => path.join(PM, 'outputs', f);
 {
   const p = out('summary.json');
   const s = json(p);
-  if (s.n_rows !== 1271 || s.n_test !== 188) throw new Error('summary.json no longer matches 1,271 / 188');
+  if (s.n_rows !== 1218 || s.n_test !== 184) throw new Error('summary.json no longer matches 1,218 / 184 (v1.1, de-duplicated publications)');
   emit('summary', [p], s);
 }
 
@@ -85,7 +85,9 @@ const out = (f) => path.join(PM, 'outputs', f);
   const p2 = out('exp_tabpfn_versions_bootstrap.csv');
   const a = csv(p1);
   const b = csv(p2);
-  expectRows('exp_tabpfn_versions', a, 10);
+  // LightGBM, TabPFN v2 and TabPFN-3 on both targets, all on the de-duplicated split; the
+  // TabPFN-2.5 / 2.6 cells were not re-run and stay in exp_tabpfn_versions_v1.0.csv.
+  expectRows('exp_tabpfn_versions', a, 6);
   emit('estimators', [p1, p2], a.map((r) => {
     const bs = b.find((x) => x.variant === r.variant);
     return {

@@ -18,7 +18,7 @@ export const LEDGER: Entry[] = [
     result: <>Yes. Held-out RMSE falls from {t('lgbmSeedAvg')} to {t('tabpfn3Test')} dex, unseen-framework from {t('fwLgbm')} to {t('fwTabpfn')}, unseen-pollutant from {t('spLgbm')} to {t('spTabpfn')}. Worth more than every feature change put together.</> },
   { id: 'checkpoint', area: 'Estimator', verdict: 'hurt', script: 'exp_tabpfn_versions.py',
     question: 'Are newer TabPFN checkpoints better?',
-    result: <>No. TabPFN-2.5 ({fmt(est('v2.5').testRmse, 4)}) and 2.6 ({fmt(est('v2.6').testRmse, 4)}) both lose to v2 ({fmt(est('v2').testRmse, 4)}) on held-out RMSE. TabPFN-3 ({fmt(est('v3').testRmse, 4)}) recovers the lead.</> },
+    result: <>No. On the pre-dedup split, TabPFN-2.5 ({t('v25TestV1')}) and 2.6 ({t('v26TestV1')}) both lost to v2 ({t('v2TestV1')}) on held-out RMSE, and TabPFN-3 ({t('v3TestV1')}) recovered the lead. On the de-duplicated split TabPFN-3 ({fmt(est('v3').testRmse, 4)}) still leads v2 ({fmt(est('v2').testRmse, 4)}); 2.5 and 2.6 were not re-run.</> },
   { id: 'offset', area: 'Target', verdict: 'rejected', script: 'exp_target_form.py',
     question: 'Should the model predict qe divided by the mass-balance ceiling instead of qe?',
     result: <>It scores better under every estimator (TabPFN v2: {t('offsetV2')} dex), and a shuffled offset destroys the gain ({t('offsetShuffled')}), so it is not leakage. Rejected because the whole gain sits on the {t('offsetRowsShare')}% of rows that report both initial concentration and dose, and there the arithmetic alone ({t('arithmeticOnly')} dex) beats the model ({t('offsetModelOn90')} dex).</> },
