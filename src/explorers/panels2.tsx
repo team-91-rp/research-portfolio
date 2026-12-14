@@ -25,17 +25,17 @@ export function EstimatorPanel() {
   ];
   return (
     <div>
-      <p>Five estimators were crossed with two target forms on identical rows, columns, folds, seeds and device. Below, the change in held-out RMSE against the previously shipped LightGBM on log10 qe, with a 95% interval from a publication-clustered bootstrap over the {t('nTestPapers')} test publications. Left of zero is better.</p>
+      <p>LightGBM, TabPFN v2 and TabPFN-3 were crossed with two target forms on identical rows, columns, folds, seeds and device. Below, the change in held-out RMSE against the previously shipped LightGBM on log10 qe, with a 95% interval from a publication-clustered bootstrap over the {t('nTestPapers')} test publications. Left of zero is better.</p>
       <div className="radio-list" role="radiogroup" aria-label="Target form">
         <button role="radio" aria-checked={target === 'log10(qe)'} className="radio" onClick={() => setTarget('log10(qe)')}>Target: log10 qe (shipped)</button>
         <button role="radio" aria-checked={target !== 'log10(qe)'} className="radio" onClick={() => setTarget('log10(qe / ceiling)')}>Target: log10 of qe over the mass-balance ceiling (rejected)</button>
       </div>
       <DotRows items={items.filter((i) => i.key !== 'LightGBM, log10(qe)')} domain={[-0.32, 0.06]} zero dp={3} axisLabel="Change in held-out RMSE (dex)" ariaLabel="Change in held-out RMSE for each estimator with 95 percent bootstrap intervals" />
       <DataTable cols={cols} rows={rows} caption="Estimator comparison, RMSE in dex" />
-      <Callout tone="caveat" title="The significance bar and the better mean disagree">
-        TabPFN-3 has the better mean on every held-out view (held-out {t('tabpfn3Test')} against {t('lgbmSeedAvg')}, a gap of {t('seedGap')} dex, about eight seed standard deviations). Its bootstrap interval, [{t('t3Lo')}, +{t('t3Hi')}], includes zero at P(better) = {t('t3P')}, whereas TabPFN v2 on the same target, [{t('v2Lo')}, {t('v2Hi')}], excludes it. The shipped model follows the better mean; the v2 checkpoint is a one-line substitution and the only one under a permissive licence, at a cost of {t('v2Cost')} dex.
+      <Callout tone="caveat" title="The better mean does not clear the significance bar">
+        TabPFN-3 has the better mean on every held-out view (held-out {t('tabpfn3Test')} against {t('lgbmSeedAvg')}, a gap of {t('seedGap')} dex, six to nine seed standard deviations). Its bootstrap interval, [{t('t3Lo')}, +{t('t3Hi')}], includes zero at P(better) = {t('t3P')}, and so does TabPFN v2's on the same target, [{t('v2Lo')}, +{t('v2Hi')}]. With {t('nTestPapers')} test publications almost nothing clears zero. The shipped model follows the better mean; the v2 checkpoint is a one-line substitution and the only one under a permissive licence, at a cost of {t('v2Cost')} dex.
       </Callout>
-      <p>Newer is not better: TabPFN-2.5 and 2.6 both lose to v2 on both targets. The offset target scores better under every estimator and is not shipped: the whole gain sits on the {t('offsetRowsShare')}% of rows that report both initial concentration and dose, and there the arithmetic alone ({t('arithmeticOnly')} dex on the {t('ceilingRows')} held-out rows with a ceiling) beats the offset model ({t('offsetModelOn90')} dex).</p>
+      <p>Newer is not better: on the pre-dedup split, TabPFN-2.5 and 2.6 both lost to v2 on both targets (they were not re-run). The offset target scores better under every estimator and is not shipped: the whole gain sits on the {t('offsetRowsShare')}% of rows that report both initial concentration and dose, and there the arithmetic alone ({t('arithmeticOnly')} dex on the {t('ceilingRows')} held-out rows with a ceiling) beats the offset model ({t('offsetModelOn90')} dex).</p>
       <SourceNote files={SOURCES.estimators} />
     </div>
   );
@@ -50,7 +50,7 @@ export function AblationPanel() {
   return (
     <div>
       <h3 className="sub">Block build-up on an unseen framework</h3>
-      <p>RMSE when both the framework and the publication are unseen, the view that matters for screening new materials. Every block earns its place under TabPFN-3: the pollutant descriptors are worth {t('adsWorth')} dex on top of the conditions and the MOF embedding {t('mofWorth')} dex.</p>
+      <p>RMSE when both the framework and the publication are unseen, the view that matters for screening new materials. The full model is best here under TabPFN-3: the pollutant descriptors are worth {t('adsWorth')} dex on top of the conditions and the MOF embedding a further {t('mofWorth')} dex. Both are about the size of seed-to-seed noise (~0.01 dex), so the model knows little about which material is better.</p>
       <DotRows items={fw.map((r) => ({ key: r.block, label: label[r.block] ?? r.block, value: r.rmse, emphasis: r.block === 'full' }))} domain={[0.42, 0.47]} axisLabel="Framework-disjoint RMSE (dex)" ariaLabel="Block build-up on unseen frameworks" dp={4} />
       <h3 className="sub">The model is anchored on the mass balance</h3>
       <p>Held-out RMSE when the dosing block, the coupled block, or both are withdrawn. The two are substitutes: withdrawing dosing costs {t('noDosing')} dex, the coupled block {t('noCoupled')} dex, but withdrawing both costs {t('noBoth')} dex. With neither, R² is {t('noBothR2')}, worse than predicting the mean.</p>
@@ -111,7 +111,7 @@ export function IntervalPanel() {
   ];
   return (
     <div>
-      <p>Split-conformal intervals are calibrated on {t('valPapers')} validation publications and checked on the {t('nTestPapers')} test publications, so no publication appears on both sides. With the absolute-residual score, TabPFN-3 reaches {t('cov80')}% coverage at nominal 80% and {t('cov90')}% at nominal 90%.</p>
+      <p>Split-conformal intervals are calibrated on {t('valPapers')} validation publications and checked on the {t('nTestPapers')} test publications. Publications are matched by DOI, so none appears in both sets. With the absolute-residual score, TabPFN-3 reaches {t('cov80')}% coverage at nominal 80% and {t('cov90')}% at nominal 90%.</p>
       <DataTable cols={cols} rows={rows} caption="Conformal interval coverage and width" />
       <Callout tone="caveat" title="What the intervals can and cannot do">
         An 80% interval is {t('fold80')}× wide in qe and a 90% interval is {t('fold90')}×. That is enough to sort candidate frameworks into tiers and not enough to quote a value with a tolerance. The adaptive (normalised) variant under-covers badly for TabPFN-3 because a {t('valRows')}-row calibration set is too small to fit a difficulty model, so it is not used.

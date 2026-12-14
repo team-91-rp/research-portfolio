@@ -11,6 +11,8 @@ const BANNED: [RegExp, string][] = [
   [/\bGong\b/, 'wrong MOFDiff first author (it is Fu)'],
   [/Nature Communications[^.]{0,40}ALIGNN|ALIGNN[^.]{0,60}Nature Communications/i, 'wrong ALIGNN venue (npj Computational Materials)'],
   [/limit of detection of \d|LOD of \d/i, 'a sensing figure of merit the model does not predict'],
+  [/transcribed by hand/i, 'records came partly from review tables and compilations, not all by hand'],
+  [/no publication contributes to both training and test\./i, 'unqualified split claim; true only after DOI-level de-duplication'],
 ];
 
 function walk(dir: string, out: string[] = []) {
