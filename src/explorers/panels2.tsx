@@ -6,7 +6,7 @@ import { Lines } from '../charts/Lines';
 import { Callout, DataTable, HBars, SourceNote, type Col } from '../ui/primitives';
 import { fmt } from '../lib';
 
-const NAMES: Record<string, string> = { lgbm: 'LightGBM', v2: 'TabPFN v2', 'v2.5': 'TabPFN-2.5', 'v2.6': 'TabPFN-2.6', v3: 'TabPFN-3' };
+const NAMES: Record<string, string> = { lgbm: 'LightGBM', v2: 'TabPFN v2', 'v2.5': 'TabPFN-2.5', 'v2.6': 'TabPFN-2.6', v3: 'TabPFN-3', 'v3.5': 'TabPFN-3.5', 'v3.5-fast': 'TabPFN-3.5-fast' };
 
 export function EstimatorPanel() {
   const [target, setTarget] = useState<'log10(qe)' | 'log10(qe / ceiling)'>('log10(qe)');

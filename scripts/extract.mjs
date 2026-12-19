@@ -53,7 +53,7 @@ const out = (f) => path.join(PM, 'outputs', f);
 {
   const p = out('summary.json');
   const s = json(p);
-  if (s.n_rows !== 1218 || s.n_test !== 184) throw new Error('summary.json no longer matches 1,218 / 184 (v1.1, de-duplicated publications)');
+  if (s.n_rows !== 1027 || s.n_test !== 155) throw new Error('summary.json no longer matches 1,027 / 155 (v1.2: de-duplicated publications, one row per capacity reported for a pH range)');
   emit('summary', [p], s);
 }
 
@@ -85,9 +85,10 @@ const out = (f) => path.join(PM, 'outputs', f);
   const p2 = out('exp_tabpfn_versions_bootstrap.csv');
   const a = csv(p1);
   const b = csv(p2);
-  // LightGBM, TabPFN v2 and TabPFN-3 on both targets, all on the de-duplicated split; the
-  // TabPFN-2.5 / 2.6 cells were not re-run and stay in exp_tabpfn_versions_v1.0.csv.
-  expectRows('exp_tabpfn_versions', a, 6);
+  // LightGBM, TabPFN v2, TabPFN-3, TabPFN-3.5 and 3.5-fast on both targets, all on the
+  // current split; the TabPFN-2.5 / 2.6 cells were not re-run and stay in
+  // exp_tabpfn_versions_v1.0.csv.
+  expectRows('exp_tabpfn_versions', a, 10);
   emit('estimators', [p1, p2], a.map((r) => {
     const bs = b.find((x) => x.variant === r.variant);
     return {
